@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-50: #eaf6fc;
+  --color-brand-100: #cfeaf6;
+  --color-brand-200: #a5dbef;
+  --color-brand-300: #6ec6e6;
+  --color-brand-400: #3aafdb;
+  --color-brand-500: #1e9cd7;
+  --color-brand-600: #1882b5;
+  --color-brand-700: #146a93;
+  --color-brand-800: #115673;
+  --color-brand-900: #0d3f54;
+
+  --color-accent-50: #f3faea;
+  --color-accent-100: #e3f3cb;
+  --color-accent-200: #cfe9a4;
+  --color-accent-300: #b7dc77;
+  --color-accent-400: #a3d055;
+  --color-accent-500: #8bc53f;
+  --color-accent-600: #74a82f;
+  --color-accent-700: #5b8424;
+  --color-accent-800: #44621c;
+  --color-accent-900: #2f4513;
+
+  --color-ink-900: #101820;
+  --color-ink-800: #1f2a35;
+  --color-ink-700: #2f3e4b;
+  --color-ink-600: #475463;
+  --color-ink-500: #6b7a89;
+  --color-ink-400: #94a3b1;
+  --color-ink-300: #bcc7d2;
+  --color-ink-200: #dde3e9;
+  --color-ink-100: #eef2f6;
+  --color-ink-50:  #f7f9fb;
+
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-geist), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #101820;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background: var(--background);
+  color: var(--foreground);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.container-page {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-page { padding-inline: 2.5rem; }
+}
+
+.section-eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-brand-700);
+}
+
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, #1e9cd7 0%, #1882b5 60%, #146a93 100%);
+}
+.bg-accent-gradient {
+  background-image: linear-gradient(135deg, #8bc53f 0%, #74a82f 100%);
+}
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+.hover-lift { transition: transform .25s ease, box-shadow .25s ease; }
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -20px rgba(20, 106, 147, 0.4);
+}
+
+/* Decorative rule used under section eyebrows */
+.eyebrow-rule {
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+  background: var(--color-accent-500);
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+/* Photo placeholder gradients */
+.photo-1 { background: linear-gradient(135deg, #1e9cd7, #146a93); }
+.photo-2 { background: linear-gradient(135deg, #8bc53f, #5b8424); }
+.photo-3 { background: linear-gradient(135deg, #1882b5, #8bc53f); }
+.photo-4 { background: linear-gradient(135deg, #115673, #1e9cd7); }
+.photo-5 { background: linear-gradient(135deg, #74a82f, #a3d055); }
+.photo-6 { background: linear-gradient(135deg, #0d3f54, #1e9cd7); }
+
+.photo-overlay {
+  background-image:
+    radial-gradient(circle at 25% 20%, rgba(255,255,255,0.35) 0, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.18) 0, transparent 45%);
+}
+
+/* Entrance animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-up { animation: fade-up .6s ease-out both; }
+.animate-fade-in { animation: fade-in .8s ease-out both; }
+.delay-100 { animation-delay: .1s; }
+.delay-200 { animation-delay: .2s; }
+.delay-300 { animation-delay: .3s; }
+.delay-400 { animation-delay: .4s; }
